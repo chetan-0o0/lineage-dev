@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lineage-provenance"
+version = "0.1.0"
+description = "Cryptographic provenance layer for AI-written code (C2PA for source code)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0",
+    "segno>=1.6",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+lineage = "lineage.cli:entrypoint"
+lineage-mcp = "lineage.mcp_server:entrypoint"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "network: marks tests requiring live network access (deselect with '-m \"not network\"')",
+]

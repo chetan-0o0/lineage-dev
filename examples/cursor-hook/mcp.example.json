@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "lineage": {
+      "command": "lineage-mcp",
+      "env": {
+        "LINEAGE_MODEL": "cursor",
+        "LINEAGE_MODE": "provenance-officer",
+        "LINEAGE_AUTHORSHIP": "ai-assisted"
+      }
+    }
+  }
+}

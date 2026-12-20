@@ -1,0 +1,10 @@
+# Codex CLI MCP configuration for Lineage (stdio transport)
+
+[mcp_servers.lineage]
+command = "lineage-mcp"
+args = []
+
+[mcp_servers.lineage.env]
+LINEAGE_MODEL = "codex"
+LINEAGE_MODE = "provenance-officer"
+LINEAGE_AUTHORSHIP = "ai-assisted"

@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "lineage": {
+      "type": "stdio",
+      "command": "lineage-mcp",
+      "env": {
+        "LINEAGE_MODEL": "copilot",
+        "LINEAGE_MODE": "provenance-officer",
+        "LINEAGE_AUTHORSHIP": "ai-assisted"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+---
+description: Lineage Provenance Officer rule (Skeleton — finalize in Phase 7)
+globs:
+alwaysApply: false
+---
+
+Follow `AGENTS.md`, `agents/provenance-officer.md`, and `skills/*.md`:
+- Classify commit risk with `lineage-mcp` (`classify_risk`).
+- Pause for signed human approval when risk requires it.
+- Attest every AI commit (`attest_commit`) and verify before pushing (`verify_chain`).

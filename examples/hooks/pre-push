@@ -1,0 +1,45 @@
+#!/usr/bin/env sh
+# Lineage pre-push hook
+# Refuses to push unattested or failing AI commits.
+# Install: copy to .git/hooks/pre-push (chmod +x .git/hooks/pre-push).
+
+set -eu
+
+ZERO_SHA="0000000000000000000000000000000000000000"
+REMOTE_NAME="${1:-origin}"
+BASE_REF="${LINEAGE_BASE_REF:-${REMOTE_NAME}/main}"
+
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$local_sha" = "$ZERO_SHA" ]; then
+    continue
+  fi
+
+  # Allow pushing attestation and transparency refs themselves without recursive checks.
+  case "$remote_ref" in
+    refs/attestations/*|refs/transparency/*)
+      continue
+      ;;
+  esac
+
+  if [ "$remote_sha" = "$ZERO_SHA" ]; then
+    if git rev-parse --verify "${BASE_REF}^{commit}" >/dev/null 2>&1; then
+      range="${BASE_REF}..${local_sha}"
+      policy_ref="${BASE_REF}"
+    else
+      # New repository / no base branch yet: check tip commit against itself.
+      range="${local_sha}"
+      policy_ref="${local_sha}"
+    fi
+  else
+    range="${remote_sha}..${local_sha}"
+    policy_ref="${remote_sha}"
+  fi
+
+  if ! lineage check "$range" --policy-from "$policy_ref"; then
+    echo "lineage pre-push: blocked push of $local_ref ($range)" >&2
+    status=1
+  fi
+done
+
+exit "$status"

@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "lineage": {
+      "command": "lineage-mcp",
+      "env": {
+        "LINEAGE_MODEL": "claude-sonnet-4",
+        "LINEAGE_MODE": "provenance-officer",
+        "LINEAGE_AUTHORSHIP": "ai-assisted"
+      }
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "if": "Bash(git commit*)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh examples/hooks/post-commit"
+          }
+        ]
+      }
+    ]
+  }
+}

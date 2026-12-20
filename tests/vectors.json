@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "description": "Shared cryptographic test vectors verified by both pytest and Vitest.",
+  "dsseValid": [
+    {
+      "name": "python-ed25519-statement-v1",
+      "commitSha": "1111111111111111111111111111111111111111",
+      "keyid": "c2cda1298dfef005cedaf01e5093f4829ab8af6bad775f79c61439f8b705e63b",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlIRzgZSYiylCjECjeathlvvGuRkmyjM+40BzxOewud0=\n-----END PUBLIC KEY-----\n",
+      "envelope": {
+        "payloadType": "application/vnd.in-toto+json",
+        "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYWdlbnQiOnsibW9kZSI6InByb3ZlbmFuY2Utb2ZmaWNlciIsIm1vZGVsIjp7ImlkIjoiY2xhdWRlLXNvbm5ldC00IiwicHJvdmlkZXIiOiJhbnRocm9waWMifX0sImF1dGhvcnNoaXAiOnsiaHVtYW5BcHByb3ZlciI6eyJhcHByb3ZhbFNpZyI6bnVsbCwiYXBwcm92ZWQiOmZhbHNlLCJhcHByb3ZlZEF0IjpudWxsLCJuYW1lIjpudWxsLCJwdWJsaWNLZXkiOm51bGx9LCJodW1hblNoYXJlUGVyY2VudCI6MzAsImtpbmQiOiJhaS1hc3Npc3RlZCJ9LCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE5VDEyOjAwOjAwWiIsImdvdmVybmFuY2UiOnsiYWdlbnRzTWRTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwicHJvbXB0U2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsInNraWxscyI6W3sicGF0aCI6InNraWxscy9zaWduLW9uLWNvbW1pdC5tZCIsInNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifV19LCJzY29wZSI6eyJmaWxlc0NoYW5nZWQiOjEsImxpbmVzQWRkZWQiOjEwLCJyaXNrQ2xhc3MiOiJsb3cifSwidG9vbCI6ImxpbmVhZ2UvMC4xLjAifSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vbGluZWFnZS5kZXYvQ29kZVByb3ZlbmFuY2UvdjEiLCJzdWJqZWN0IjpbeyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMSJ9LCJuYW1lIjoiZ2l0K2NvbW1pdCJ9XX0=",
+        "signatures": [
+          {
+            "keyid": "c2cda1298dfef005cedaf01e5093f4829ab8af6bad775f79c61439f8b705e63b",
+            "sig": "s1gFX03wxlf0Bu4pKZYJM0TzsVQzq7jO7jyEthjsaQUU0B9CV7+4LVYl1x9hQYOJ7G6zPPPK5N252aZMwElOAQ=="
+          }
+        ]
+      },
+      "statement": {
+        "_type": "https://in-toto.io/Statement/v1",
+        "subject": [
+          {
+            "name": "git+commit",
+            "digest": {
+              "gitCommit": "1111111111111111111111111111111111111111"
+            }
+          }
+        ],
+        "predicateType": "https://lineage.dev/CodeProvenance/v1",
+        "predicate": {
+          "authorship": {
+            "kind": "ai-assisted",
+            "humanSharePercent": 30,
+            "humanApprover": {
+              "approved": false,
+              "name": null,
+              "publicKey": null,
+              "approvalSig": null,
+              "approvedAt": null
+            }
+          },
+          "agent": {
+            "model": {
+              "id": "claude-sonnet-4",
+              "provider": "anthropic"
+            },
+            "mode": "provenance-officer"
+          },
+          "governance": {
+            "skills": [
+              {
+                "path": "skills/sign-on-commit.md",
+                "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            ],
+            "agentsMdSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "promptSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          "scope": {
+            "riskClass": "low",
+            "linesAdded": 10,
+            "filesChanged": 1
+          },
+          "createdAt": "2026-12-19T12:00:00Z",
+          "tool": "lineage/0.1.0"
+        }
+      }
+    }
+  ],
+  "dsseTampered": [
+    {
+      "name": "python-ed25519-statement-v1-tampered-lines",
+      "commitSha": "1111111111111111111111111111111111111111",
+      "keyid": "c2cda1298dfef005cedaf01e5093f4829ab8af6bad775f79c61439f8b705e63b",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAlIRzgZSYiylCjECjeathlvvGuRkmyjM+40BzxOewud0=\n-----END PUBLIC KEY-----\n",
+      "envelope": {
+        "payloadType": "application/vnd.in-toto+json",
+        "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYWdlbnQiOnsibW9kZSI6InByb3ZlbmFuY2Utb2ZmaWNlciIsIm1vZGVsIjp7ImlkIjoiY2xhdWRlLXNvbm5ldC00IiwicHJvdmlkZXIiOiJhbnRocm9waWMifX0sImF1dGhvcnNoaXAiOnsiaHVtYW5BcHByb3ZlciI6eyJhcHByb3ZhbFNpZyI6bnVsbCwiYXBwcm92ZWQiOmZhbHNlLCJhcHByb3ZlZEF0IjpudWxsLCJuYW1lIjpudWxsLCJwdWJsaWNLZXkiOm51bGx9LCJodW1hblNoYXJlUGVyY2VudCI6MzAsImtpbmQiOiJhaS1hc3Npc3RlZCJ9LCJjcmVhdGVkQXQiOiIyMDI2LTEyLTE5VDEyOjAwOjAwWiIsImdvdmVybmFuY2UiOnsiYWdlbnRzTWRTaGEyNTYiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIiwicHJvbXB0U2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsInNraWxscyI6W3sicGF0aCI6InNraWxscy9zaWduLW9uLWNvbW1pdC5tZCIsInNoYTI1NiI6ImFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWEifV19LCJzY29wZSI6eyJmaWxlc0NoYW5nZWQiOjEsImxpbmVzQWRkZWQiOjk5OSwicmlza0NsYXNzIjoibG93In0sInRvb2wiOiJsaW5lYWdlLzAuMS4wIn0sInByZWRpY2F0ZVR5cGUiOiJodHRwczovL2xpbmVhZ2UuZGV2L0NvZGVQcm92ZW5hbmNlL3YxIiwic3ViamVjdCI6W3siZGlnZXN0Ijp7ImdpdENvbW1pdCI6IjExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEifSwibmFtZSI6ImdpdCtjb21taXQifV19",
+        "signatures": [
+          {
+            "keyid": "c2cda1298dfef005cedaf01e5093f4829ab8af6bad775f79c61439f8b705e63b",
+            "sig": "s1gFX03wxlf0Bu4pKZYJM0TzsVQzq7jO7jyEthjsaQUU0B9CV7+4LVYl1x9hQYOJ7G6zPPPK5N252aZMwElOAQ=="
+          }
+        ]
+      }
+    }
+  ],
+  "approvalValid": [
+    {
+      "name": "webcrypto-node-p256-v1",
+      "claim": {
+        "v": 1,
+        "commit": "1111111111111111111111111111111111111111",
+        "model": "claude-sonnet-4",
+        "riskClass": "high",
+        "linesAdded": 174,
+        "promptSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "claimCanonical": "{\"commit\":\"1111111111111111111111111111111111111111\",\"linesAdded\":174,\"model\":\"claude-sonnet-4\",\"promptSha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"riskClass\":\"high\",\"v\":1}",
+      "keyid": "a8bbcf19120172c5f1725b7cce4aba61082ed8afac0daac7f381a355f224874e",
+      "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfgX+qi7qF2dMSR1F5A2jbtYTdFwInvYpD9O6sl/R11aazUZO6cEBYjP7Jl9DVl8ggjLAEOULV5NVfCUej8tbpw==",
+      "signatureP1363B64": "SeV7Y3J0zCMpZbsPEfoceytGQM4a3lnbYHRfYcGhOsJETbdez0xNw26hur2/tOuyWvSKD2BHw7/yBg7OO+GKUw=="
+    }
+  ],
+  "approvalInvalid": [
+    {
+      "name": "webcrypto-node-p256-v1-wrong-lines",
+      "claim": {
+        "v": 1,
+        "commit": "1111111111111111111111111111111111111111",
+        "model": "claude-sonnet-4",
+        "riskClass": "high",
+        "linesAdded": 175,
+        "promptSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "keyid": "a8bbcf19120172c5f1725b7cce4aba61082ed8afac0daac7f381a355f224874e",
+      "publicKeySpkiB64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfgX+qi7qF2dMSR1F5A2jbtYTdFwInvYpD9O6sl/R11aazUZO6cEBYjP7Jl9DVl8ggjLAEOULV5NVfCUej8tbpw==",
+      "signatureP1363B64": "SeV7Y3J0zCMpZbsPEfoceytGQM4a3lnbYHRfYcGhOsJETbdez0xNw26hur2/tOuyWvSKD2BHw7/yBg7OO+GKUw=="
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+site/node_modules/
+site/.next/
+site/out/
+site/.vercel/
+site/*.tsbuildinfo
+
+# Secrets & local keys (never commit private keys)
+.env
+.env.*
+!.env.example
+*.key
+*_private.pem
+id_ed25519*
+approver_private*.pem
+
+# Generated artifacts
+passports/
+bundles/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

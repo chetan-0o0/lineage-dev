@@ -1,0 +1,44 @@
+#!/usr/bin/env sh
+# Lineage post-commit hook
+# Automatically attests HEAD when LINEAGE_MODEL and LINEAGE_KEY are set.
+# Install: copy to .git/hooks/post-commit (chmod +x .git/hooks/post-commit).
+
+set -eu
+
+# Skip if not running in an automated agent session.
+if [ -z "${LINEAGE_MODEL:-}" ] || [ -z "${LINEAGE_KEY:-}" ]; then
+  exit 0
+fi
+
+MODE="${LINEAGE_MODE:-provenance-officer}"
+AUTHORSHIP="${LINEAGE_AUTHORSHIP:-ai-assisted}"
+PROVIDER="${LINEAGE_PROVIDER:-unknown}"
+SKILL="${LINEAGE_SKILL:-skills/sign-on-commit.md}"
+
+# Do not auto-attest commits that require human approval per AGENTS.md policy.
+CLASSIFY_JSON="$(lineage classify HEAD --json)"
+if printf '%s' "$CLASSIFY_JSON" | python -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('requiresApproval') else 1)"; then
+  RISK="$(printf '%s' "$CLASSIFY_JSON" | python -c "import json,sys; print(json.load(sys.stdin).get('riskClass', 'unknown'))")"
+  echo "lineage post-commit: HEAD is ${RISK} risk — waiting for human approval JSON before attesting." >&2
+  exit 0
+fi
+
+# Pass LINEAGE_PROMPT_FILE if provided (hashed to SHA-256 only).
+if [ -n "${LINEAGE_PROMPT_FILE:-}" ]; then
+  lineage attest HEAD \
+    --model "$LINEAGE_MODEL" \
+    --provider "$PROVIDER" \
+    --mode "$MODE" \
+    --authorship "$AUTHORSHIP" \
+    --skill "$SKILL" \
+    --prompt-file "$LINEAGE_PROMPT_FILE" \
+    --key "$LINEAGE_KEY"
+else
+  lineage attest HEAD \
+    --model "$LINEAGE_MODEL" \
+    --provider "$PROVIDER" \
+    --mode "$MODE" \
+    --authorship "$AUTHORSHIP" \
+    --skill "$SKILL" \
+    --key "$LINEAGE_KEY"
+fi
